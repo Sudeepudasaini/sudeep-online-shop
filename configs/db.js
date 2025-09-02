@@ -4,7 +4,9 @@ const connectDB= async ()=>{
     try {
         mongoose.connection.on('connected', ()=>console.log("Database Connected")
     );
-    await mongoose.connect(`${process.env.MONGODB_URI}/groceryshop`)
+await mongoose.connect(process.env.MONGODB_URI, {
+  dbName: "defensefinal",
+});
     } catch (error) {
         console.error(error.message);
     }
